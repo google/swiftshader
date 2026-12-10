@@ -18,9 +18,13 @@ set -e # Fail on any error.
 
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd )"
 ROOT_DIR="$( cd "${SCRIPT_DIR}/../../.." >/dev/null 2>&1 && pwd )"
+HOST_ROOT_DIR="${ROOT_DIR}"
+if [[ -n "${KOKORO_HOST_ROOT_DIR:-}" && -n "${KOKORO_ROOT_DIR:-}" ]]; then
+  HOST_ROOT_DIR="${ROOT_DIR/#${KOKORO_ROOT_DIR}/${KOKORO_HOST_ROOT_DIR}}"
+fi
 
 docker run --rm -i \
-  --volume "${ROOT_DIR}:${ROOT_DIR}" \
+  --volume "${HOST_ROOT_DIR}:${ROOT_DIR}" \
   --workdir "${ROOT_DIR}" \
   --entrypoint "${SCRIPT_DIR}/check_style-docker.sh" \
   us-east4-docker.pkg.dev/shaderc-build/radial-docker/ubuntu-24.04-amd64/formatter
