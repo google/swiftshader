@@ -1,0 +1,43 @@
+Name: LLVM 16.0
+Short Name: llvm
+URL: https://github.com/llvm/llvm-project
+Version: 16.0.0
+Date: 2023-03-14
+Revision: fce3e75e01babe38576b1519dab5f752955525f9
+Update Mechanism: Static.HardFork (https://crbug.com/595423896)
+License: Apache-with-LLVM-Exception, NCSA, CC0-1.0, Apache-2.0
+License File: LICENSE.TXT, llvm/lib/Support/BLAKE3/LICENSE
+Shipped: no
+Security Critical: no
+CPEPrefix: cpe:2.3:a:llvm:llvm:16.0.0:*:*:*:*:*:*:*
+
+Description:
+Sparse subset of LLVM 16.0.0 used by SwiftShader's Reactor as a JIT compiler
+backend (built on Android and optional CMake targets, not Chromium GN).
+
+Local Modifications:
+- Sparse checkout containing only llvm/include and llvm/lib from upstream
+  release/16.x commit fce3e75e01babe38576b1519dab5f752955525f9, plus
+  pre-generated platform configuration headers under configs/, build files
+  (BUILD.gn, Android.bp, CMakeLists.txt), and helper scripts under scripts/.
+- 13 local patch commits modifying 48 files under llvm/:
+  * 770571d91: Add missing <type_traits> include in ItaniumDemangle.h
+    (upstream cherry-pick e62d0e1520e9).
+  * a62e8dbc3: Use LLVM-style include guard in regex_impl.h to avoid macOS SDK
+    collision (upstream cherry-pick b86c249691a7, crbug.com/1443362).
+  * d040a5bab: Merge upstream ItaniumDemangle.h fixes 0a4aa8a122aa0 and
+    fd0637cfe835d (crbug.com/1520616).
+  * e76961fac: Avoid INFINITY macro collision with C23 <float.h> in regcomp.c.
+  * c619fa405, 2407a54c9: Remove deprecated C++23 std::aligned_storage/union<>
+    usage in FunctionExtras.h, AlignOf.h, and PrettyStackTrace.cpp
+    (crbug.com/388068052).
+  * 084f98935: Fix compiler warnings across 10 files for Chromium builds.
+  * efd5e79e9, 3d536c0fc: C++23 compatibility fixes (upstream cherry-picks and
+    iterator/header fixes across APFloat.h, CFG.h, DiagnosticInfo.h,
+    ScopedPrinter.h, BitstreamRemarkParser.*, and related files;
+    crbug.com/388068055).
+  * 153470c12: Add missing standard includes and target call-lowering/peephole
+    fixes across 16 files for Chromium LLVM 16 builds.
+  * ff4435d3f: Fix riscv64 incomplete-type build error in RISCVELFStreamer.h.
+  * b7b7fd22e: Remove unnecessary virtual specifier in ConstantFolder.h.
+  * 100b05d99: Include <sys/resource.h> in CrashRecoveryContext.cpp for macOS.

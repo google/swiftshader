@@ -1,0 +1,36 @@
+Name: LLVM
+Short Name: llvm-10.0
+URL: https://github.com/llvm/llvm-project
+Version: 10.0.0
+Date: 2020-03-25
+Revision: d32170dbd5b0d54436537b6b75beaf44324e0c28
+Update Mechanism: Static.HardFork (https://crbug.com/595422868)
+License: Apache-with-LLVM-Exception, NCSA
+License File: LICENSE.TXT
+Shipped: yes
+Security Critical: no
+CPEPrefix: cpe:2.3:a:llvm:llvm:10.0.0:*:*:*:*:*:*:*
+
+Description:
+Sparse subset of LLVM 10.0.0 used by SwiftShader's Reactor as a JIT compiler
+backend.
+
+Local Modifications:
+- Imported as a sparse checkout of llvm/lib and llvm/include only from upstream
+  release/10.x (commit d32170dbd5b0d54436537b6b75beaf44324e0c28; upstream branch
+  reached EOL in July 2020 and has not been re-synced since initial import).
+- Added upstream LLVM LICENSE.TXT at the package root (omitted by the original
+  sparse checkout script).
+- Added pre-generated platform/architecture LLVM config and TableGen headers
+  under configs/{common,android,darwin,fuchsia,linux,windows}/ and custom build
+  definitions (BUILD.gn, CMakeLists.txt, Android.bp) and scripts/update.py.
+- Applied 33 local C++ source patch commits across 81 files in llvm/ including:
+  - JIT hardening and sanitizer changes: non-executable read-only data sections
+    for Fuchsia (SectionMemoryManager.cpp), recursion-depth limits in
+    SelectionDAG::isSplatValue() and X86 getTargetShuffleInputs() to prevent
+    stack overflows, MSan instrumentation for scalar single-precision
+    intrinsics, backported macOS ARM64 ASan dynamic shadow offset support, and
+    ManagedStatic shutdown/leak fixes.
+  - Ongoing toolchain and standard compatibility fixes for C++20/C++23/C23,
+    Clang libc++ modules, GCC 12+, Windows ARM64/MSVC, mallinfo deprecation,
+    and compiler warning fixes.

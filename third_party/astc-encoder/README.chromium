@@ -1,0 +1,34 @@
+Name: Arm ASTC Encoder
+Short Name: astc-encoder
+URL: https://github.com/ARM-software/astc-encoder
+Version: N/A
+Date: 2020-02-24
+Revision: 81a5e50741b4c8302cf7d78f314a53e44ee68e1f
+Update Mechanism: Static.HardFork (https://crbug.com/595423201)
+License: Apache-2.0
+License File: LICENSE.txt
+Shipped: yes
+Security Critical: no
+CPEPrefix: unknown
+
+Description:
+Decoder-only subset of Arm ASTC Encoder used by SwiftShader to decode ASTC
+compressed textures.
+
+Local Modifications:
+- Stripped all ASTC encoding code, CLI/tooling, and non-decoder source files
+  from upstream commit 81a5e50741b4c8302cf7d78f314a53e44ee68e1f (pre-v2.0),
+  retaining only the 13 decoder source/header files in Source/.
+- Replaced large stack allocations (TexelWeight) in Source/astc_block_sizes2.cpp
+  with heap allocations via std::unique_ptr.
+- Replaced ASTC_CODEC_INTERNAL_ERROR() in Source/astc_color_unquantize.cpp with
+  assert(false && "Unreachable") and removed upstream/SwiftShader debug header
+  dependencies.
+- Structurally removed encoder-only members from block_size_descriptor and
+  decimation_table across Source/astc_codec_internals.h,
+  Source/astc_block_sizes2.cpp, Source/astc_partition_tables.cpp, and
+  Source/astc_weight_quant_xfer_tables.cpp, and deleted
+  Source/astc_percentile_tables.cpp to reduce memory footprint.
+- Removed unused-but-set variable partition_tables_zapped in
+  Source/astc_partition_tables.cpp to fix -Wunused-but-set-variable.
+- Added SwiftShader CMakeLists.txt and Android.bp build files.

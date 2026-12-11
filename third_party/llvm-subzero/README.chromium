@@ -1,0 +1,33 @@
+Name: LLVM (Subzero subset)
+Short Name: llvm-subzero
+URL: https://github.com/llvm/llvm-project
+Version: 4.0.0svn
+Date: 2017-01-03
+Revision: 759dd39154f0bbf1adc87bf613c95f9564f64aa8
+Update Mechanism: Static.HardFork (https://crbug.com/595424350)
+License: NCSA
+License File: LICENSE.TXT
+Shipped: yes
+Security Critical: no
+CPEPrefix: cpe:2.3:a:llvm:llvm:3.9.1:*:*:*:*:*:*:*
+
+Description:
+Minimized subset of LLVM 4.0.0svn required to build SwiftShader's Subzero
+Reactor JIT backend.
+
+Local Modifications:
+Heavily stripped and permanently diverged in-tree fork of LLVM 4.0.0svn (last
+synced from the pre-monorepo LLVM git mirror at commit
+759dd39154f0bbf1adc87bf613c95f9564f64aa8 on 2017-01-03). Retains only 239 files
+out of upstream LLVM, with 38 subsequent local commits (+7.5k/-7.7k lines across
+source and header files), including:
+- Adding static per-platform generated config headers under
+  build/{Android,Fuchsia,Linux,MacOS,Windows}/include, plus CMakeLists.txt and
+  Android.bp.
+- Deleting unused subsystems: llvm::Triple, llvm::TargetParser, Host.cpp,
+  llvm::FoldingSet, ConvertUTF/Unicode handling, and lib/Support/Error.cpp.
+- Disabling LLVM threading (LLVM_ENABLE_THREADS=0), stack traces, crash
+  handling, and release-build ABI-breaking checks.
+- Fixing ManagedStatic thread safety and Reactor memory leaks.
+- Backporting and patching for modern toolchains: C++17, C++20, C++23, C23
+  <float.h>, Clang modules (use_libcxx_modules), libc++, and compiler warnings.

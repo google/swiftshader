@@ -1,0 +1,19 @@
+Name: Marl
+Short Name: marl
+URL: https://github.com/google/marl
+Version: N/A
+Date: 2024-09-09
+Revision: 690889fbb816a409b4fcd4bdf60e32a4deebeb08
+Update Mechanism: Static (https://crbug.com/595422119)
+License: Apache-2.0
+License File: LICENSE
+Shipped: yes
+Security Critical: no
+
+Description:
+Hybrid thread/fiber task scheduler used by SwiftShader for task scheduling and
+synchronization.
+
+Local Modifications:
+Added BUILD.gn and Android.bp build files; minor whitespace-only formatting
+difference in include/marl/thread_local.h.
