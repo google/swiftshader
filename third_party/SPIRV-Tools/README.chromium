@@ -1,0 +1,20 @@
+Name: SPIR-V Tools
+Short Name: SPIRV-Tools
+URL: https://github.com/KhronosGroup/SPIRV-Tools
+Version: N/A
+Date: 2025-08-01
+Revision: 3aeaaa088d37b86cff036eee1a9bf452abad7d9d
+Update Mechanism: Static (https://crbug.com/596709805)
+License: Apache-2.0
+License File: LICENSE
+Shipped: yes
+Security Critical: no
+CPEPrefix: unknown
+
+Description:
+Khronos SPIR-V validation, optimization, and disassembly library used by
+SwiftShader.
+
+Local Modifications:
+Added Android.bp, adjusted BUILD.gn to reference SwiftShader's local
+SPIRV-Headers copy, and minor build/script adjustments.

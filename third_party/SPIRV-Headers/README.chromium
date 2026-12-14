@@ -1,0 +1,18 @@
+Name: SPIR-V Headers
+Short Name: SPIRV-Headers
+URL: https://github.com/KhronosGroup/SPIRV-Headers
+Version: N/A
+Date: 2025-07-29
+Revision: 97e96f9e9defeb4bba3cfbd034dec516671dd7a3
+Update Mechanism: Static (https://crbug.com/596708753)
+License: MIT-Khronos-old, MIT, JsonCPP, CC-BY-4.0
+License File: LICENSE
+Shipped: yes
+Security Critical: no
+CPEPrefix: unknown
+
+Description:
+Khronos SPIR-V headers and grammar definitions used by SwiftShader.
+
+Local Modifications:
+Added Android.bp for Android builds.
