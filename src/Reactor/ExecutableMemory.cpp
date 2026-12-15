@@ -23,6 +23,12 @@
 #	include <Windows.h>
 #	include <intrin.h>
 #elif defined(__Fuchsia__)
+#	if defined(SWIFTSHADER_USE_FUCHSIA_VMEX)
+#		include <fidl/fuchsia.kernel/cpp/fidl.h>
+#		include <lib/component/incoming/cpp/protocol.h>
+#		include <lib/zx/resource.h>
+#		include <utility>
+#	endif
 #	include <unistd.h>
 #	include <zircon/process.h>
 #	include <zircon/syscalls.h>
@@ -214,6 +220,35 @@ zx_vm_option_t permissionsToZxVmOptions(int permissions)
 	}
 	return result;
 }
+
+// Acquires and caches a handle to the Fuchsia VMEX resource so VMOs can be
+// marked executable without relying on the deprecated ambient executable
+// policy. Falls back to ZX_HANDLE_INVALID if the capability is unavailable.
+zx_handle_t getVmexResource()
+{
+#	if defined(SWIFTSHADER_USE_FUCHSIA_VMEX)
+	static const zx_handle_t vmexResource = []() -> zx_handle_t {
+		auto clientEnd = component::Connect<fuchsia_kernel::VmexResource>();
+		if(clientEnd.is_error())
+		{
+			return ZX_HANDLE_INVALID;
+		}
+
+		fidl::SyncClient client(std::move(*clientEnd));
+		auto result = client->Get();
+		if(result.is_error())
+		{
+			return ZX_HANDLE_INVALID;
+		}
+
+		return result->resource().release();
+	}();
+
+	return vmexResource;
+#	else
+	return ZX_HANDLE_INVALID;
+#	endif
+}
 #endif  // defined(__Fuchsia__)
 
 }  // anonymous namespace
@@ -319,7 +354,7 @@ void *allocateMemoryPages(size_t bytes, int permissions, bool need_exec)
 		return nullptr;
 	}
 	if(need_exec &&
-	   zx_vmo_replace_as_executable(vmo, ZX_HANDLE_INVALID, &vmo) != ZX_OK)
+	   zx_vmo_replace_as_executable(vmo, getVmexResource(), &vmo) != ZX_OK)
 	{
 		return nullptr;
 	}

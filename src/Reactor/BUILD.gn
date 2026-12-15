@@ -32,6 +32,10 @@ config("swiftshader_llvm_reactor_private_config") {
 
 config("swiftshader_reactor_base_private_config") {
   defines = [ "REACTOR_ANONYMOUS_MMAP_NAME=swiftshader_jit" ]
+
+  if (is_fuchsia && !swiftshader_standalone) {
+    defines += [ "SWIFTSHADER_USE_FUCHSIA_VMEX" ]
+  }
 }
 
 swiftshader_source_set("swiftshader_reactor_base") {
@@ -45,6 +49,14 @@ swiftshader_source_set("swiftshader_reactor_base") {
   ]
 
   configs = [ ":swiftshader_reactor_base_private_config" ]
+
+  if (is_fuchsia && !swiftshader_standalone) {
+    deps = [
+      "//third_party/fuchsia-sdk/sdk/fidl/fuchsia.kernel:fuchsia.kernel_cpp",
+      "//third_party/fuchsia-sdk/sdk/pkg/component_incoming_cpp",
+      "//third_party/fuchsia-sdk/sdk/pkg/zx",
+    ]
+  }
 }
 
 if (supports_subzero) {
